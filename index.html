@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Arya</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#121a33;
+      --text:#e8ecff;
+      --muted:#aab3d6;
+      --line:rgba(255,255,255,.12);
+      --accent:#7c3aed;
+      --accent2:#22c55e;
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    [data-theme="light"]{
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --text:#12162a;
+      --muted:#5b648a;
+      --line:rgba(16,24,40,.12);
+      --accent:#6d28d9;
+      --accent2:#16a34a;
+      --shadow: 0 18px 50px rgba(16,24,40,.12);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(900px 400px at 10% 0%, rgba(124,58,237,.25), transparent 55%),
+        radial-gradient(700px 420px at 90% 10%, rgba(34,197,94,.18), transparent 50%),
+        var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit; text-decoration:none}
+    .container{width:min(1100px, 92%); margin:0 auto}
+
+    /* Nav */
+    .nav{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(to bottom, rgba(0,0,0,.35), transparent);
+      border-bottom: 1px solid var(--line);
+    }
+    [data-theme="light"] .nav{
+      background: linear-gradient(to bottom, rgba(246,247,251,.85), rgba(246,247,251,.55));
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex; gap:10px; align-items:center;
+      font-weight:800; letter-spacing:.3px;
+    }
+    .logo{
+      width:36px; height:36px; border-radius:12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: var(--shadow);
+    }
+    .menu{
+      display:flex; gap:14px; align-items:center;
+    }
+    .menu a{
+      padding:10px 12px;
+      border-radius: 12px;
+      color:var(--muted);
+    }
+    .menu a:hover{background: rgba(255,255,255,.06); color:var(--text)}
+    [data-theme="light"] .menu a:hover{background: rgba(16,24,40,.06)}
+
+    .btn{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius: 12px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .btn-primary{
+      border:0;
+      background: linear-gradient(135deg, var(--accent), #4f46e5);
+      box-shadow: var(--shadow);
+    }
+
+    /* Mobile menu */
+    .hamburger{display:none}
+    .mobile-panel{display:none}
+
+    /* Hero */
+    .hero{padding:64px 0 28px}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:26px;
+      align-items:stretch;
+    }
+    .pill{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:8px 12px;
+      border-radius: 999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .dot{
+      width:9px;height:9px;border-radius:999px;background: var(--accent2);
+      box-shadow: 0 0 0 6px rgba(34,197,94,.15);
+    }
+    h1{
+      margin:16px 0 10px;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height:1.05;
+      letter-spacing:-.8px;
+    }
+    .sub{
+      margin:0 0 18px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height:1.6;
+    }
+    .actions{display:flex; gap:12px; flex-wrap:wrap}
+
+    .hero-card{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    [data-theme="light"] .hero-card{background: rgba(255,255,255,.75)}
+    .badge{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size: 13px;
+      border:1px solid var(--line);
+      color: var(--muted);
+      background: rgba(255,255,255,.04);
+    }
+    .stat{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+      margin-top:14px;
+    }
+    .stat .box{
+      border:1px solid var(--line);
+      border-radius: 16px;
+      padding:12px;
+      background: rgba(255,255,255,.03);
+    }
+    .big{font-size:22px; font-weight:800}
+    .small{color:var(--muted); font-size:13px; margin-top:6px}
+
+    /* Sections */
+    section{padding:44px 0}
+    .section-title{
+      display:flex; align-items:end; justify-content:space-between; gap:14px;
+      margin-bottom: 16px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size: 24px;
+      letter-spacing:-.2px;
+    }
+    .section-title p{
+      margin:0;
+      color: var(--muted);
+      font-size:14px;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .card{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:16px;
+      background: rgba(255,255,255,.04);
+      box-shadow: var(--shadow);
+    }
+    [data-theme="light"] .card{background: rgba(255,255,255,.75)}
+    .card h3{margin:0 0 8px; font-size: 16px}
+    .card p{margin:0; color: var(--muted); line-height:1.6; font-size:14px}
+    .tagrow{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+    .tag{
+      font-size:12px;
+      padding:6px 10px;
+      border:1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255,255,255,.03);
+    }
+
+    /* Projects */
+    .projects{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    .project-head{
+      display:flex; align-items:flex-start; justify-content:space-between; gap:10px;
+    }
+    .link{
+      font-size:13px;
+      color: var(--muted);
+      padding:8px 10px;
+      border:1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255,255,255,.03);
+      cursor:pointer;
+    }
+    .link:hover{color:var(--text)}
+
+    /* Contact */
+    form{display:grid; gap:10px}
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      outline:none;
+      font: inherit;
+    }
+    [data-theme="light"] input, [data-theme="light"] textarea{
+      background: rgba(255,255,255,.9);
+    }
+    textarea{min-height: 110px; resize: vertical}
+
+    /* Footer */
+    footer{
+      padding:28px 0 40px;
+      border-top:1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px){
+      .hero-grid{grid-template-columns: 1fr}
+      .grid-3{grid-template-columns: 1fr}
+      .projects{grid-template-columns: 1fr}
+      .menu{display:none}
+      .hamburger{display:inline-flex}
+      .mobile-panel{
+        display:none;
+        padding: 10px 0 16px;
+      }
+      .mobile-panel a{
+        display:block;
+        padding:10px 12px;
+        border-radius: 12px;
+        color: var(--muted);
+      }
+      .mobile-panel a:hover{background: rgba(255,255,255,.06); color:var(--text)}
+      [data-theme="light"] .mobile-panel a:hover{background: rgba(16,24,40,.06)}
+    }
+  </style>
+</head>
+
+<body>
+  <header class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div>Portfolio Arya</div>
+        </div>
+
+        <nav class="menu" aria-label="Navigasi">
+          <a href="#fitur">Fitur</a>
+          <a href="#projek">Projek</a>
+          <a href="#kontak">Kontak</a>
+          <button class="btn" id="themeBtn" type="button" aria-label="Ganti tema">🌙</button>
+          <a class="btn btn-primary" href="#kontak">Hire me</a>
+        </nav>
+
+        <div class="actions">
+          <button class="btn hamburger" id="menuBtn" type="button" aria-label="Buka menu">☰</button>
+          <button class="btn" id="themeBtn2" type="button" aria-label="Ganti tema (mobile)">🌙</button>
+        </div>
+      </div>
+
+      <div class="mobile-panel" id="mobilePanel">
+        <a href="#fitur">Fitur</a>
+        <a href="#projek">Projek</a>
+        <a href="#kontak">Kontak</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="home">
+      <div class="hero-grid">
+        <div>
+          <div class="pill"><span class="dot"></span> Online •</div>
+          <h1>INI HANYA PORTOFOLIO UJI COBA YA GESS.</h1>
+          <p class="sub">
+            Top Lancelot No.1 Surabaya.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projek">Lihat projek</a>
+            <a class="btn" href="#kontak">Kontak</a>
+            <button class="btn" id="copyLinkBtn" type="button">Copy link Pages</button>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <span class="badge">Mini Dashboard</span>
+          <div class="stat">
+            <div class="box">
+              <div class="big" id="visits">128</div>
+              <div class="small">Pengunjung (dummy)</div>
+            </div>
+            <div class="box">
+              <div class="big" id="projectsCount">3</div>
+              <div class="small">Projek ditampilkan</div>
+            </div>
+            <div class="box">
+              <div class="big" id="clock">--:--</div>
+              <div class="small">Jam sekarang</div>
+            </div>
+            <div class="box">
+              <div class="big" id="greeting">Halo!</div>
+              <div class="small">Sapaan otomatis</div>
+            </div>
+          </div>
+          <div class="small" style="margin-top:12px">
+        
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fitur">
+      <div class="section-title">
+        <h2>Fitur</h2>
+        <p>Rapih, modern, dan enak dilihat di HP</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Responsif</h3>
+          <p>Layout otomatis menyesuaikan layar HP/desktop tanpa ribet.</p>
+          <div class="tagrow"><span class="tag">mobile-first</span><span class="tag">grid</span></div>
+        </div>
+        <div class="card">
+          <h3>Dark Mode</h3>
+          <p>Toggle tema gelap/terang + disimpan di browser (localStorage).</p>
+          <div class="tagrow"><span class="tag">theme</span><span class="tag">UX</span></div>
+        </div>
+        <div class="card">
+          <h3>Interaktif</h3>
+          <p>Ada jam live, sapaan otomatis, menu mobile, dan tombol copy link.</p>
+          <div class="tagrow"><span class="tag">JavaScript</span><span class="tag">smooth scroll</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projek">
+      <div class="section-title">
+        <h2>Projek</h2>
+        <p>Ini bukan portofolio beneran, ini hanya uji coba</p>
+      </div>
+
+      <div class="projects" id="projectsWrap">
+        <div class="card">
+          <div class="project-head">
+            <div>
+              <h3>Landing Page Produk</h3>
+              <p>Halaman promosi sederhana dengan CTA dan testimoni.</p>
+            </div>
+            <button class="link" type="button" data-toast="Contoh: taruh link projek kamu di sini">Detail</button>
+          </div>
+          <div class="tagrow">
+            <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Responsive</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="project-head">
+            <div>
+              <h3>To-do Mini App</h3>
+              <p>Aplikasi kecil: tambah/hapus to-do + simpan local.</p>
+            </div>
+            <button class="link" type="button" data-toast="Nanti bisa kita bikin versi to-do beneran">Detail</button>
+          </div>
+          <div class="tagrow">
+            <span class="tag">JavaScript</span><span class="tag">LocalStorage</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="project-head">
+            <div>
+              <h3>Portfolio Personal</h3>
+              <p>Jago dalam berkomunikasi dengan customer, Memiliki Personal yang baik.</p>
+            </div>
+            <button class="link" type="button" data-toast="Bisa tambah tombol ke WhatsApp/IG/LinkedIn">Detail</button>
+          </div>
+          <div class="tagrow">
+            <span class="tag">UI</span><span class="tag">Clean</span><span class="tag">Fast</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="project-head">
+            <div>
+              <h3>Blog Mini</h3>
+              <p>Halaman daftar artikel sederhana (statis).</p>
+            </div>
+            <button class="link" type="button" data-toast="Nanti bisa kita buat multi-page">Detail</button>
+          </div>
+          <div class="tagrow">
+            <span class="tag">Static</span><span class="tag">SEO basic</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak">
+      <div class="section-title">
+        <h2>Kontak</h2>
+        <p>Form ini demo (tidak mengirim email beneran)</p>
+      </div>
+
+      <div class="projects">
+        <div class="card">
+          <h3>Info Singkat</h3>
+          <p>“Halo saya Arya, lagi mempelajari web developer dan bikin website cepat & rapi.”</p>
+          <div class="tagrow">
+            <span class="tag">Email: aryadimasp788@mail.com</span>
+            <span class="tag">IG: @arrddx_</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <form id="contactForm">
+            <input id="name" placeholder="Nama" autocomplete="name" />
+            <input id="email" placeholder="Email" autocomplete="email" />
+            <textarea id="message" placeholder="Pesan"></textarea>
+            <button class="btn btn-primary" type="submit">Kirim (demo)</button>
+            <div class="small" id="formHint"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> Portfolio Arya.</div>
+    </footer>
+  </main>
+
+  <script>
+    // ---------- Helpers ----------
+    const $ = (s) => document.querySelector(s);
+    const root = document.documentElement;
+
+    function toast(msg){
+      const t = document.createElement("div");
+      t.textContent = msg;
+      t.style.position = "fixed";
+      t.style.left = "50%";
+      t.style.bottom = "22px";
+      t.style.transform = "translateX(-50%)";
+      t.style.padding = "10px 14px";
+      t.style.borderRadius = "14px";
+      t.style.border = "1px solid rgba(255,255,255,.18)";
+      t.style.background = "rgba(0,0,0,.55)";
+      t.style.color = "white";
+      t.style.backdropFilter = "blur(10px)";
+      t.style.zIndex = "999";
+      t.style.maxWidth = "92%";
+      t.style.boxShadow = "0 20px 60px rgba(0,0,0,.35)";
+      document.body.appendChild(t);
+      setTimeout(()=> t.remove(), 1800);
+    }
+
+    // ---------- Theme ----------
+    function setTheme(next){
+      document.body.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+      const icon = next === "light" ? "🌞" : "🌙";
+      $("#themeBtn").textContent = icon;
+      $("#themeBtn2").textContent = icon;
+    }
+
+    const savedTheme = localStorage.getItem("theme");
+    setTheme(savedTheme || "dark");
+
+    $("#themeBtn").addEventListener("click", () => {
+      const cur = document.body.getAttribute("data-theme");
+      setTheme(cur === "dark" ? "light" : "dark");
+    });
+    $("#themeBtn2").addEventListener("click", () => {
+      const cur = document.body.getAttribute("data-theme");
+      setTheme(cur === "dark" ? "light" : "dark");
+    });
+
+    // ---------- Mobile menu ----------
+    const panel = $("#mobilePanel");
+    $("#menuBtn").addEventListener("click", () => {
+      const isOpen = panel.style.display === "block";
+      panel.style.display = isOpen ? "none" : "block";
+    });
+    // close after click
+    panel.querySelectorAll("a").forEach(a => a.addEventListener("click", ()=> panel.style.display="none"));
+
+    // ---------- Clock + greeting ----------
+    function tick(){
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      $("#clock").textContent = `${hh}:${mm}`;
+
+      let salam = "Halo";
+      const h = now.getHours();
+      if (h < 11) salam = "Pagi";
+      else if (h < 15) salam = "Siang";
+      else if (h < 18) salam = "Sore";
+      else salam = "Malam";
+      $("#greeting").textContent = salam;
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // ---------- Footer year ----------
+    $("#year").textContent = new Date().getFullYear();
+
+    // ---------- Projects count ----------
+    $("#projectsCount").textContent = $("#projectsWrap").children.length;
+
+    // ---------- Dummy visits (local) ----------
+    const vKey = "dummy_visits";
+    const v = Number(localStorage.getItem(vKey) || "127") + 1;
+    localStorage.setItem(vKey, String(v));
+    $("#visits").textContent = v;
+
+    // ---------- Copy GitHub Pages link ----------
+    $("#copyLinkBtn").addEventListener("click", async () => {
+      const url = location.href;
+      try{
+        await navigator.clipboard.writeText(url);
+        toast("Link disalin ✅");
+      }catch(e){
+        toast("Gagal copy. Tekan & tahan URL di address bar ya 🙂");
+      }
+    });
+
+    // ---------- Buttons "Detail" ----------
+    document.querySelectorAll("[data-toast]").forEach(btn => {
+      btn.addEventListener("click", () => toast(btn.getAttribute("data-toast")));
+    });
+
+    // ---------- Contact form (demo) ----------
+    $("#contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = $("#name").value.trim();
+      const email = $("#email").value.trim();
+      const message = $("#message").value.trim();
+
+      if (!name || !email || !message){
+        $("#formHint").textContent = "Isi semua field dulu ya 🙂";
+        return;
+      }
+      $("#formHint").textContent = "";
+      toast(`Makasih, ${name}! (Ini demo, belum kirim beneran)`);
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
